@@ -1,0 +1,4 @@
+/* The site's film grain belongs to the dark cobalt world, not to paper or one-bit pixels. */
+body:has([data-lab])::after {
+  display: none;
+}

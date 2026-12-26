@@ -1,0 +1,23 @@
+/* The orizuru home paints its own sheet: light ground, no site grain. */
+html:has([data-orizuru]) {
+  background: #f7f4ef;
+  color-scheme: light;
+  scrollbar-color: #d83a2e #ede5d6;
+}
+body:has([data-orizuru])::after {
+  display: none;
+}
+[data-orizuru] ::selection {
+  background: #d83a2e;
+  color: #f7f4ef;
+}
+[data-orizuru] {
+  caret-color: #d83a2e;
+}
+[data-orizuru] :focus-visible {
+  outline: 2px solid #c4321f;
+  outline-offset: 3px;
+}
+[data-orizuru] #write :focus-visible {
+  outline-color: #f7f4ef;
+}

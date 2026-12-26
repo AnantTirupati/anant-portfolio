@@ -1,0 +1,301 @@
+/*
+  Origin Kit faq-01, restyled to Cobalt Signal and used as the Contact section.
+  Two-column grid, sticky side column, keycap set, "ask" row and the
+  keycap-toggle accordion are the original's. Fonts come from next/font;
+  colours and radii are our tokens (panel 24, card 16, control 8).
+*/
+.faq-01 {
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+  position: relative;
+  isolation: isolate;
+}
+.faq-01,
+.faq-01 * {
+  box-sizing: border-box;
+}
+.faq-01 .faq {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 120px 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 72px;
+  align-items: start;
+}
+.faq-01 .side {
+  position: sticky;
+  top: 96px;
+}
+.faq-01 .eyebrow {
+  margin: 0 0 18px;
+  font: 500 12px var(--font-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--color-cobalt-hi);
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.faq-01 .eyebrow kbd {
+  font: inherit;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: var(--color-ink-3);
+  box-shadow: 0 0 0 1px var(--color-line-strong), 0 2px 0 var(--color-ink-4);
+  color: var(--color-cobalt-hi);
+}
+.faq-01 h2 {
+  margin: 0 0 18px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(36px, 4.2vw, 54px);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.faq-01 .side > p:not(.eyebrow) {
+  margin: 0 0 32px;
+  max-width: 400px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--color-fg-muted);
+}
+.faq-01 .set {
+  position: relative;
+  height: 300px;
+  border-radius: var(--radius-panel);
+  overflow: hidden;
+  background: var(--color-ink-1);
+  box-shadow: inset 0 0 0 1px var(--color-line-strong), 0 30px 60px -34px rgb(3 6 20 / 0.9);
+}
+.faq-01 #wall {
+  position: absolute;
+  inset: 0;
+}
+.faq-01 .set figcaption {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 7px 11px;
+  border-radius: var(--radius-control);
+  background: rgb(12 14 19 / 0.86);
+  box-shadow: inset 0 0 0 1px var(--color-line-strong);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  font: 500 11px var(--font-mono);
+  letter-spacing: 0.04em;
+  color: var(--color-fg-muted);
+  pointer-events: none;
+}
+.faq-01 .ask {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin-top: 30px;
+}
+.faq-01 #askKey {
+  height: 84px;
+  padding: 0 10px 0 14px;
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.faq-01 .ask p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-fg-muted);
+}
+.faq-01 .ask p b {
+  display: block;
+  color: var(--color-fg);
+  font-weight: 500;
+}
+.faq-01 .ask a {
+  color: var(--color-cobalt-hi);
+  text-decoration: underline;
+  text-decoration-color: rgb(147 166 255 / 0.35);
+  text-underline-offset: 3px;
+}
+.faq-01 .list {
+  border-top: 1px solid var(--color-line-strong);
+}
+.faq-01 details {
+  border-bottom: 1px solid var(--color-line-strong);
+}
+.faq-01 summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 26px 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: -0.015em;
+  transition: color var(--dur-fast) var(--ease-out-signal);
+}
+.faq-01 summary::-webkit-details-marker {
+  display: none;
+}
+.faq-01 summary:hover {
+  color: var(--color-cobalt-hi);
+}
+.faq-01 summary:focus-visible {
+  outline: 2px solid var(--color-cobalt-hi);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+.faq-01 .cap {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-control);
+  background: var(--color-ink-3);
+  color: var(--color-fg);
+  font: 500 15px var(--font-mono);
+  box-shadow: 0 0 0 1px var(--color-line-strong), 0 3px 0 var(--color-ink-4);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.2s;
+}
+.faq-01 details[open] .cap {
+  transform: translateY(3px);
+  box-shadow: 0 0 0 1px var(--color-cobalt-lo), 0 0 0 var(--color-ink-4);
+  background: var(--color-cobalt);
+  color: #fff;
+}
+.faq-01 .cap::before {
+  content: "+";
+}
+.faq-01 details[open] .cap::before {
+  content: "\2212";
+}
+.faq-01 .answer {
+  padding: 0 64px 28px 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: var(--color-fg-muted);
+}
+.faq-01 .answer p {
+  margin: 0 0 10px;
+}
+.faq-01 .answer a {
+  color: var(--color-fg);
+  text-decoration: underline;
+  text-decoration-color: rgb(147 166 255 / 0.4);
+  text-underline-offset: 3px;
+}
+.faq-01 .answer a:hover {
+  color: var(--color-cobalt-hi);
+}
+.faq-01 .answer kbd {
+  font: 500 13px var(--font-mono);
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: var(--color-ink-3);
+  box-shadow: 0 0 0 1px var(--color-line-strong);
+  color: var(--color-fg);
+}
+@media (max-width: 980px) {
+  .faq-01 .faq {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    padding: 88px 24px;
+  }
+  .faq-01 .side {
+    position: static;
+  }
+  .faq-01 .answer {
+    padding-right: 0;
+  }
+}
+@media (max-width: 560px) {
+  .faq-01 .faq {
+    padding: 72px 20px;
+  }
+  .faq-01 .set {
+    height: 220px;
+  }
+  .faq-01 summary {
+    font-size: 18px;
+    padding: 22px 0;
+  }
+  .faq-01 .ask {
+    flex-direction: column;
+    align-items: start;
+    gap: 12px;
+  }
+}
+
+/* Portfolio: key popup on the keyboard wall */
+.faq-01 .set:focus-visible {
+  outline: 2px solid var(--color-cobalt-hi);
+  outline-offset: 4px;
+}
+.faq-01 .key-pop-anchor {
+  position: absolute;
+  z-index: 5;
+}
+.faq-01 .key-pop {
+  padding: 12px 14px 13px;
+  border-radius: var(--radius-card);
+  background: rgb(12 14 19 / 0.9);
+  border: 1px solid var(--color-line-strong);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 18px 40px -16px rgb(3 6 20 / 0.95),
+    0 0 0 1px rgb(77 107 255 / 0.12);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.faq-01 .key-pop-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.faq-01 .key-pop kbd {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 6px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--color-cobalt);
+  color: #fff;
+  font: 500 12px var(--font-mono);
+  box-shadow: 0 2px 0 var(--color-cobalt-lo);
+}
+.faq-01 .key-pop b {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--color-fg);
+  letter-spacing: -0.01em;
+}
+.faq-01 .key-pop p {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--color-fg-muted);
+}
+.faq-01 .key-pop a {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-cobalt-hi);
+}
+.faq-01 .key-pop a:hover {
+  color: var(--color-fg);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .faq-01 .key-pop {
+    background: var(--color-ink-2);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}

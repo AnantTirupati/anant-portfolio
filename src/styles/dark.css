@@ -1,0 +1,1026 @@
+/* Lights off: black room, warm paper type. All colour comes from the products. */
+[data-dark] {
+  --room: #0f0f0f;
+  --paper: #f3ede3;
+  --dim: #d2cbc0;
+  --lamp: #f4efe6;
+  --night: #14120f;
+  --gutter: clamp(20px, 2.8vw, 48px);
+  position: relative;
+  min-height: 100svh;
+  overflow-x: clip;
+  background: var(--room);
+  color: var(--paper);
+  font-family: var(--font-mona), "Helvetica Neue", sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+html:has([data-dark]) {
+  background: #0f0f0f;
+  scroll-padding-top: 0;
+}
+/* the global grain overlay belongs to an older look */
+body:has([data-dark])::before,
+body:has([data-dark])::after {
+  display: none;
+}
+[data-dark] :is(h1, h2, h3, p) {
+  margin: 0;
+}
+[data-dark] :is(h1, h2, h3) {
+  font-weight: 600;
+  font-stretch: 125%;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
+  text-wrap: balance;
+}
+[data-dark] ::selection {
+  background: var(--lamp);
+  color: var(--night);
+}
+.dk-contact ::selection {
+  background: var(--night);
+  color: var(--lamp);
+}
+#path,
+#smaller,
+#open-source,
+#tools {
+  scroll-margin-top: 12svh;
+}
+[data-dark] :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 5px;
+  border-radius: 4px;
+}
+.dk-skip {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 60;
+  padding: 12px 18px;
+  background: var(--lamp);
+  color: var(--night);
+  transform: translateY(-200%);
+}
+.dk-skip:focus {
+  transform: none;
+}
+.dk-head {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  /* cream on black, black on cream, without knowing what is underneath */
+  mix-blend-mode: difference;
+  pointer-events: none;
+  transition: translate 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 14px var(--gutter);
+  font-size: 16px;
+  font-weight: 500;
+}
+.dk-head a {
+  pointer-events: auto;
+}
+.dk-head[data-away]:not(:focus-within) {
+  translate: 0 -110%;
+}
+.dk-head:is([data-ground="dark"], [data-ground="light"]) {
+  mix-blend-mode: normal;
+  background: var(--room);
+}
+.dk-head[data-ground="light"] {
+  background: var(--lamp);
+  color: var(--night);
+}
+.dk-head nav {
+  display: flex;
+  gap: clamp(16px, 2.4vw, 36px);
+}
+.dk-head a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.dk-head a:hover,
+.dk-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
+.dk-btn,
+[data-dark] .wl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 99px;
+  background: var(--lamp);
+  color: var(--night);
+  font-size: 16px;
+  font-weight: 550;
+  transition: background-color 0.25s;
+}
+.dk-btn:hover {
+  background: #fff;
+}
+.dk-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+}
+
+/* ---------------------------------------------------- without the room */
+.dk-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100vh;
+  height: 100lvh;
+  opacity: 0;
+  pointer-events: none;
+}
+.dk-hold {
+  position: relative;
+  z-index: 1;
+  padding: 0 var(--gutter);
+}
+.dk-open {
+  display: flex;
+  align-items: flex-end;
+  min-height: 78svh;
+  padding: 120px 0 7svh;
+}
+.dk-name {
+  display: block;
+  font-size: clamp(52px, 12.4vw, 236px);
+  line-height: 0.88;
+}
+.dk-say {
+  display: block;
+  margin-top: 0.7em;
+  font-size: clamp(24px, 2.5vw, 44px);
+  letter-spacing: -0.02em;
+  line-height: 1.12;
+}
+.dk-open p {
+  max-width: 40ch;
+  margin-top: 16px;
+  color: var(--dim);
+  font-size: clamp(17px, 1.3vw, 22px);
+}
+.dk-work {
+  padding: 9svh 0;
+}
+.dk-shot {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  width: min(100%, 1080px);
+  margin-bottom: 28px;
+  background: #000;
+}
+.dk-work h2,
+.dk-last h2 {
+  font-size: clamp(44px, 6.9vw, 128px);
+  /* room for descenders inside the letter masks */
+  line-height: 1.08;
+}
+.dk-cap {
+  max-width: 44ch;
+  font-size: clamp(17px, 1.25vw, 21px);
+  margin-top: 14px;
+}
+.dk-fact {
+  color: var(--dim);
+}
+.dk-go {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  margin-top: 20px !important;
+}
+.dk-about {
+  position: relative;
+  z-index: 1;
+  padding: 24svh var(--gutter);
+}
+.dk-about p {
+  max-width: 24em;
+  font-size: clamp(27px, 3.7vw, 66px);
+  font-weight: 500;
+  font-stretch: 112%;
+  letter-spacing: -0.028em;
+  line-height: 1.16;
+}
+.dk-last {
+  padding: 10svh 0 14svh;
+}
+
+/* ------------------------------------------------------- with the room */
+[data-live] .dk-canvas {
+  opacity: 1;
+  transition: opacity 1s;
+}
+[data-live] .dk-hold {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  overflow: hidden;
+}
+[data-live] .dk-open {
+  display: block;
+  height: 125svh;
+  padding: 0;
+}
+[data-live] .dk-open .dk-hold {
+  display: flex;
+  flex-direction: column;
+  padding-top: 84px;
+}
+[data-live] .dk-name {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+[data-live] .dk-say {
+  max-width: 15em;
+  margin: 0;
+}
+[data-live] .dk-say::first-letter {
+  text-transform: uppercase;
+}
+[data-live] .dk-work {
+  height: 140svh;
+  margin-top: 60svh;
+  padding: 0;
+}
+/* captions hold still and fade in place while the room moves behind them */
+[data-live] :is(.dk-work, .dk-last) .dk-hold {
+  position: fixed;
+  inset: 0;
+  height: 100svh;
+  pointer-events: none;
+}
+[data-live] .dk-hold.is-on :is(a, button, p, h2) {
+  pointer-events: auto;
+}
+[data-live] .dk-shot {
+  display: none;
+}
+[data-live] .dk-work .dk-hold {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: clamp(18px, 3.6svh, 40px);
+}
+.dk-scrim {
+  display: none;
+}
+[data-live] .dk-scrim {
+  display: block;
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 52%;
+  background: linear-gradient(
+    rgb(10 10 10 / 0) 0,
+    rgb(10 10 10 / 0.08) 18%,
+    rgb(10 10 10 / 0.3) 38%,
+    rgb(10 10 10 / 0.62) 58%,
+    rgb(10 10 10 / 0.84) 78%,
+    rgb(10 10 10 / 0.92)
+  );
+}
+[data-live] .dk-about {
+  display: grid;
+  align-items: center;
+  min-height: 100svh;
+  margin-top: 45svh;
+  padding-block: 0;
+}
+[data-live] .dk-last {
+  height: 178svh;
+  margin-top: 5svh;
+  padding: 0;
+}
+[data-live] .dk-last .dk-hold {
+  display: grid;
+  align-items: end;
+  padding-bottom: 7svh;
+}
+.dk-stage[data-entering] .dk-hold {
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.dk-ticks {
+  display: none;
+}
+@media (min-width: 900px) {
+  [data-live] .dk-scrim {
+    height: 40%;
+  }
+  [data-live] .dk-ticks {
+    position: fixed;
+    top: 50%;
+    right: calc(var(--gutter) - 12px);
+    z-index: 1;
+    display: grid;
+    mix-blend-mode: difference;
+    translate: 0 -62%;
+  }
+  .dk-ticks a {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    min-height: 26px;
+    padding: 0 12px;
+    font-size: 15px;
+  }
+  .dk-ticks a::after {
+    content: "";
+    width: 14px;
+    height: 2px;
+    background: currentColor;
+    opacity: 0.55;
+    transition:
+      width 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.4s;
+  }
+  .dk-ticks a:is([data-on], :hover, :focus-visible)::after {
+    width: 30px;
+    opacity: 1;
+  }
+  .dk-ticks span {
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .dk-ticks a:is(:hover, :focus-visible) span {
+    opacity: 1;
+  }
+  [data-live] .dk-work .dk-hold {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+  }
+  [data-live] .dk-cap {
+    width: min(38ch, 32vw);
+    flex: none;
+    margin: 0;
+  }
+}
+
+/* ----------------------------------------------- the light: contact */
+.dk-contact {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 100svh;
+  padding: 16svh var(--gutter) 20px;
+  background: var(--lamp);
+  color: var(--night);
+}
+.dk-contact h2 {
+  font-size: clamp(40px, 6.2vw, 112px);
+}
+.dk-contact > p {
+  max-width: 44ch;
+  margin-top: 22px;
+  color: #57514a;
+}
+.dk-email {
+  margin: 7svh 0 22px;
+  font-size: clamp(22px, 5.1vw, 92px);
+  font-weight: 500;
+  font-stretch: 100%;
+  letter-spacing: -0.035em;
+  line-height: 1.15;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
+  transition: background-size 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dk-email:hover {
+  background-size: 0 2px;
+  background-position: 100% 100%;
+}
+[data-dark] .dk-contact .wl-btn {
+  background: var(--night);
+  color: var(--lamp);
+}
+/* questions, then the way out */
+.dk-ask {
+  display: grid;
+  gap: 24px 5vw;
+  width: 100%;
+  margin-top: 16svh;
+}
+.dk-ask h3 {
+  font-size: clamp(26px, 2.6vw, 44px);
+}
+.dk-ask details {
+  border-top: 1px solid rgb(20 18 15 / 0.22);
+}
+.dk-ask details:last-child {
+  border-bottom: 1px solid rgb(20 18 15 / 0.22);
+}
+.dk-ask summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  min-height: 64px;
+  padding: 12px 0;
+  font-size: clamp(18px, 1.5vw, 24px);
+  font-weight: 550;
+  list-style: none;
+  cursor: pointer;
+}
+.dk-ask summary::-webkit-details-marker {
+  display: none;
+}
+.dk-ask summary svg {
+  flex: none;
+  transition: rotate 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dk-ask details[open] summary svg {
+  rotate: 45deg;
+}
+.dk-ask details p {
+  max-width: 60ch;
+  padding-bottom: 24px;
+  color: #57514a;
+}
+@supports (interpolate-size: allow-keywords) {
+  .dk-ask details {
+    interpolate-size: allow-keywords;
+  }
+  .dk-ask details::details-content {
+    height: 0;
+    overflow: clip;
+    transition:
+      height 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+      content-visibility 0.4s allow-discrete;
+  }
+  .dk-ask details[open]::details-content {
+    height: auto;
+  }
+}
+.dk-contact footer {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px 24px;
+  width: 100%;
+  margin-top: auto;
+  padding-top: 14svh;
+}
+.dk-contact footer nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.dk-contact footer h3 {
+  margin-bottom: 8px;
+  font-size: 17px;
+  font-stretch: 100%;
+  letter-spacing: 0;
+  line-height: 1.5;
+}
+.dk-contact footer :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+}
+.dk-contact footer a:hover {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 1px;
+}
+.dk-contact footer > button {
+  align-self: end;
+  justify-self: start;
+}
+@media (min-width: 900px) {
+  .dk-ask {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+  }
+  .dk-contact footer {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+  }
+  .dk-contact footer :is(a, button) {
+    min-height: 34px;
+  }
+}
+
+/* ------------------------------------------------ after the six screens */
+.dk-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.dk-more {
+  position: relative;
+  z-index: 1;
+}
+.dk-ticks {
+  transition: opacity 0.3s, visibility 0.3s;
+}
+[data-reading] .dk-ticks {
+  opacity: 0;
+  visibility: hidden;
+}
+.dk-small,
+.dk-merged,
+.dk-tools {
+  position: relative;
+  isolation: isolate;
+  padding: 0 var(--gutter) 20svh;
+}
+:is(.dk-small, .dk-merged, .dk-tools) h2 {
+  font-size: clamp(34px, 4.6vw, 82px);
+}
+.dk-all {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  font-size: clamp(18px, 1.5vw, 24px);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 7px;
+}
+.dk-all:hover {
+  text-decoration-thickness: 2px;
+}
+.dk-small ul {
+  display: grid;
+  gap: 11svh;
+  margin: 8svh 0 9svh;
+  padding: 0;
+  list-style: none;
+}
+.dk-small li {
+  display: grid;
+  gap: 26px 4vw;
+}
+.dk-small h3 {
+  font-size: clamp(28px, 2.8vw, 50px);
+}
+.dk-small .dk-words p:not(.dk-go) {
+  max-width: 40ch;
+  margin-top: 14px;
+  color: var(--dim);
+  font-size: clamp(17px, 1.25vw, 21px);
+}
+.dk-small .dk-go {
+  margin-top: 8px !important;
+}
+.dk-small .dk-link,
+.dk-facts a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 6px;
+}
+.dk-merged {
+  display: grid;
+  gap: 40px 5vw;
+}
+.dk-merged > div p {
+  max-width: 40ch;
+  margin: 22px 0 14px;
+  color: var(--dim);
+}
+[data-dark] .dk-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+[data-dark] .dk-rows li {
+  padding: 0;
+  border-top: 1px solid rgb(243 237 227 / 0.2);
+}
+.dk-rows li:last-child {
+  border-bottom: 1px solid rgb(243 237 227 / 0.2);
+}
+.dk-rows :is(a, .dk-row) {
+  display: block;
+  padding: 20px 0 22px;
+}
+.dk-rows strong {
+  display: block;
+  font-size: clamp(20px, 1.7vw, 28px);
+  font-weight: 550;
+  letter-spacing: -0.015em;
+  line-height: 1.25;
+  text-decoration: underline transparent 1px;
+  text-underline-offset: 6px;
+  transition: text-decoration-color 0.25s;
+  overflow-wrap: anywhere;
+}
+.dk-rows a:hover strong {
+  text-decoration-color: currentColor;
+}
+.dk-rows span {
+  display: block;
+  max-width: 58ch;
+  margin-top: 6px;
+  color: var(--dim);
+  font-size: 17px;
+  line-height: 1.5;
+}
+.dk-tools > p {
+  margin-top: 18px;
+  color: var(--dim);
+}
+.dk-switch {
+  display: grid;
+  gap: 9svh 5vw;
+  margin-top: 7svh;
+}
+.dk-switch dl {
+  display: grid;
+  gap: 28px;
+  margin: 0;
+}
+.dk-switch dt {
+  color: var(--dim);
+}
+.dk-switch dd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  margin: 2px 0 0;
+}
+.dk-switch button {
+  min-height: 46px;
+  font-size: clamp(21px, 1.9vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  text-decoration: underline transparent 2px;
+  text-underline-offset: 7px;
+  cursor: pointer;
+  transition: text-decoration-color 0.2s;
+}
+.dk-switch button:is(:hover, [aria-pressed="true"]) {
+  text-decoration-color: currentColor;
+}
+.dk-switch ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.dk-switch li a {
+  display: block;
+  padding: 0.08em 0;
+  font-size: clamp(32px, 4.2vw, 76px);
+  font-weight: 600;
+  font-stretch: 125%;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  transition: opacity 0.45s;
+}
+.dk-switch li[data-off] a {
+  opacity: 0.16;
+}
+.dk-switch li[data-off] a:is(:hover, :focus-visible) {
+  opacity: 1;
+}
+/* a project, in order */
+.dk-steps {
+  padding: 0 var(--gutter) 15svh;
+}
+.dk-steps h2 {
+  font-size: clamp(32px, 4.4vw, 76px);
+}
+.dk-steps ol {
+  display: grid;
+  gap: 34px 3vw;
+  margin: 6svh 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+.dk-steps li {
+  counter-increment: step;
+}
+.dk-steps h3 {
+  font-size: clamp(21px, 1.6vw, 27px);
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+.dk-steps h3::before {
+  content: counter(step) ". ";
+}
+.dk-steps li p {
+  max-width: 36ch;
+  margin-top: 10px;
+  color: var(--dim);
+}
+.dk-facts dd a {
+  display: table;
+  padding: 4px 0;
+}
+@media (min-width: 600px) {
+  .dk-steps ol {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 900px) {
+  /* the three screens stand at different places in the dark */
+  .dk-small li {
+    grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr);
+    align-items: end;
+  }
+  .dk-small li:nth-child(2) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  }
+  .dk-small li:nth-child(2) .dk-frame {
+    order: 2;
+  }
+  .dk-small li:nth-child(3) {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    padding-left: 9vw;
+  }
+  .dk-merged {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+    align-items: start;
+  }
+  .dk-merged > div {
+    position: sticky;
+    top: 16svh;
+  }
+  .dk-switch {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+  }
+  .dk-steps ol {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* ------------------------------------------------------------- work */
+.dk-film {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #000;
+}
+.dk-film :is(img, video) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+.dk-index {
+  padding: clamp(110px, 17svh, 190px) var(--gutter) 16svh;
+}
+.dk-index h1 {
+  font-size: clamp(40px, 5.6vw, 100px);
+}
+.dk-index > p {
+  max-width: 44ch;
+  margin-top: 18px;
+  color: var(--dim);
+}
+.dk-list {
+  margin: 9svh 0 0;
+  padding: 0;
+  list-style: none;
+}
+.dk-list a {
+  display: block;
+  padding: 0 0 7svh;
+}
+.dk-list h2 {
+  margin-top: 18px;
+  font-size: clamp(34px, 5vw, 88px);
+  line-height: 1.12;
+}
+.dk-list p {
+  color: var(--dim);
+}
+.dk-list .dk-film {
+  aspect-ratio: 16 / 10;
+}
+.dk-side {
+  display: none;
+}
+@media (min-width: 1000px) {
+  .dk-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr);
+    gap: 4vw;
+    align-items: start;
+    margin-top: 7svh;
+  }
+  .dk-list {
+    margin: 0;
+  }
+  .dk-list a {
+    padding: 1.6svh 0 2svh;
+  }
+  .dk-list .dk-film {
+    display: none;
+  }
+  .dk-list h2 {
+    margin: 0;
+    transition:
+      opacity 0.4s,
+      translate 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .dk-list li:not([data-on]) h2 {
+    opacity: 0.5;
+  }
+  .dk-list li[data-on] h2 {
+    translate: 0.16em 0;
+  }
+  .dk-side {
+    position: sticky;
+    top: 16svh;
+    display: block;
+    aspect-ratio: 16 / 10;
+  }
+  .dk-side .dk-film {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.5s;
+  }
+  .dk-side .dk-film[data-on] {
+    opacity: 1;
+  }
+  /* the picture's own light, thrown on the wall behind it */
+  .dk-side .dk-spill {
+    position: absolute;
+    inset: -53% -35%;
+    z-index: -1;
+    opacity: 0;
+    background-size: 100% 100%;
+    pointer-events: none;
+    transition: opacity 0.9s;
+  }
+  .dk-side .dk-spill[data-on] {
+    opacity: 0.42;
+  }
+}
+.dk-index,
+.dk-pair {
+  isolation: isolate;
+}
+
+/* footage in a frame, with its light on the wall behind */
+.dk-frame {
+  position: relative;
+  z-index: 1;
+  display: block;
+  aspect-ratio: 16 / 10;
+}
+.dk-frame .dk-film {
+  width: 100%;
+  height: 100%;
+}
+.dk-frame .dk-spill {
+  position: absolute;
+  /* blurred ahead of time: a live 70px blur halved the frame rate */
+  inset: -53% -35%;
+  z-index: -1;
+  background-size: 100% 100%;
+  opacity: 0.42;
+  pointer-events: none;
+}
+.dk-case {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 36px;
+  padding: 84px var(--gutter) 0;
+}
+.dk-words {
+  position: relative;
+  z-index: 2;
+  display: block;
+}
+.dk-case h1 {
+  font-size: clamp(38px, 5.4vw, 104px);
+}
+.dk-case p {
+  max-width: 46ch;
+  margin-top: 22px;
+  font-size: clamp(18px, 1.35vw, 23px);
+  text-wrap: pretty;
+}
+.dk-facts {
+  display: grid;
+  gap: 36px 5vw;
+  margin: 0;
+  padding: 12svh var(--gutter);
+}
+.dk-facts dt {
+  color: var(--dim);
+}
+.dk-facts dd {
+  margin: 6px 0 0;
+  font-size: 20px;
+  line-height: 1.4;
+}
+.dk-facts div:first-child dd {
+  font-size: clamp(30px, 3.6vw, 62px);
+  font-weight: 600;
+  font-stretch: 120%;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+.dk-told {
+  padding: 0 var(--gutter) 13svh;
+}
+.dk-told > h2 {
+  margin-bottom: 6svh;
+  font-size: clamp(32px, 4.4vw, 76px);
+}
+.dk-told h3 {
+  font-size: clamp(23px, 2vw, 34px);
+  font-stretch: 112%;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+.dk-told section + section {
+  margin-top: 6svh;
+}
+.dk-told section p {
+  max-width: 58ch;
+  margin-top: 12px;
+  color: var(--dim);
+  font-size: 19px;
+}
+.dk-told ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(20px, 1.8vw, 28px);
+  line-height: 1.35;
+}
+.dk-told li {
+  padding: 0.7em 0;
+  border-top: 1px solid rgb(243 237 227 / 0.2);
+}
+.dk-next {
+  display: grid;
+  gap: 28px 5vw;
+  align-items: center;
+  padding: 8svh var(--gutter) 18svh;
+}
+.dk-next strong {
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(38px, 6vw, 112px);
+  font-weight: 600;
+  font-stretch: 125%;
+  letter-spacing: -0.035em;
+  line-height: 1.04;
+}
+.dk-next .dk-frame {
+  transition: scale 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dk-next:hover .dk-frame {
+  scale: 1.03;
+}
+@media (min-width: 900px) {
+  .dk-case {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.36fr);
+    gap: 4vw;
+    align-items: center;
+    min-height: 100svh;
+    padding-block: 90px 40px;
+  }
+  .dk-next {
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  }
+  .dk-facts {
+    grid-template-columns: 1.5fr 1fr 1fr;
+  }
+  .dk-told {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+    gap: 5vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-dark] * {
+    transition-duration: 0.01ms !important;
+  }
+}
