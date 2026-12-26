@@ -23,7 +23,7 @@ typography:
 
 # Design System: Anant Tirupati
 
-Covers `/`, `/work` and `/work/[slug]`. The `/lab` routes are prototypes. Earlier systems: `docs/design/orizuru/`, `docs/design/scenes/` (still running at `/lab/orizuru` and `/lab/scenes`).
+Covers `/`, `/work` and `/work/[slug]`. The `/lab` routes are prototypes. Earlier systems still run at `/lab/orizuru` and `/lab/scenes`.
 
 ## The idea
 
